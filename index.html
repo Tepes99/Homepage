@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Teemu Saha — data professional. A static site coded agentically on a self-hosted NixOS server.">
-    <title>Teemu Saha — Data Professional</title>
+    <meta name="description" content="A home inference project by Teemu Saha. See how a NixOS server, two Radeon GPUs, and vLLM run a local model for coding.">
+    <title>Running Inference at Home — Teemu Saha</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
@@ -53,38 +53,14 @@
             border-bottom: 3px solid var(--ink);
         }
 
-        .masthead-top {
-            display: flex;
-            justify-content: space-between;
-            gap: 1rem;
-            padding: 0.6rem 0 0.55rem;
-            border-bottom: 1px solid var(--rule);
-            font-size: 0.68rem;
-            font-weight: 600;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--faded);
-            white-space: nowrap;
-        }
-
         .masthead-title {
-            margin: 1.4rem 0 0.2rem;
+            margin: 0;
+            padding: 1rem 0;
             text-align: center;
             font-family: "Playfair Display", Georgia, serif;
-            font-weight: 900;
-            font-size: clamp(3rem, 11vw, 6.5rem);
-            line-height: 1;
-            letter-spacing: 0.01em;
-        }
-
-        .masthead-sub {
-            margin: 0.6rem 0 1.2rem;
-            text-align: center;
-            font-size: clamp(0.6rem, 1.8vw, 0.8rem);
-            font-weight: 600;
-            letter-spacing: 0.38em;
-            text-transform: uppercase;
-            color: var(--ink-soft);
+            font-weight: 700;
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            line-height: 1.1;
         }
 
         /* ---------- Top navigation ---------- */
@@ -118,69 +94,6 @@
         .topnav a:focus-visible {
             background: var(--ink);
             color: var(--paper);
-
-        }
-        .topnav-dropdown {
-            position: relative;
-        }
-
-        .topnav-dropdown .dropdown-toggle {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45em;
-            padding: 0.55rem 1.2rem;
-            border: 1px solid var(--ink);
-            background: transparent;
-            color: var(--ink);
-            font-family: inherit;
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: background 0.15s ease, color 0.15s ease;
-        }
-
-        .topnav-dropdown .dropdown-toggle:hover,
-        .topnav-dropdown .dropdown-toggle:focus-visible {
-            background: var(--ink);
-            color: var(--paper);
-        }
-
-        .topnav-dropdown .dropdown-caret {
-            display: inline-block;
-            transition: transform 0.15s ease;
-        }
-
-        .topnav-dropdown.open .dropdown-caret {
-            transform: rotate(180deg);
-        }
-
-        .topnav-dropdown .dropdown-menu {
-            position: absolute;
-            top: calc(100% + 8px);
-            left: 0;
-            min-width: 12em;
-            visibility: hidden;
-            opacity: 0;
-            background: var(--paper);
-            border: 1px solid var(--ink);
-            box-shadow: 0 16px 32px -16px rgba(40, 30, 10, 0.5);
-            z-index: 20;
-            transition: opacity 0.15s ease, visibility 0.15s ease;
-        }
-
-        .topnav-dropdown.open .dropdown-menu {
-            visibility: visible;
-            opacity: 1;
-        }
-
-        .topnav-dropdown .dropdown-menu a {
-            display: block;
-            padding: 0.55rem 1.1rem;
-            border: none;
-            white-space: nowrap;
-            font-size: 0.72rem;
         }
 
         /* ---------- Lead ---------- */
@@ -191,24 +104,23 @@
 
         .headline {
             margin: 0 auto;
-            max-width: 22ch;
+            max-width: 18ch;
             font-family: "Playfair Display", Georgia, serif;
             font-weight: 700;
-            font-size: clamp(1.7rem, 5vw, 2.9rem);
+            font-size: clamp(2.5rem, 7vw, 4.75rem);
             line-height: 1.15;
             text-wrap: balance;
         }
 
         .deck {
             margin: 0.9rem auto 0;
-            max-width: 52ch;
-            font-style: italic;
+            max-width: 56ch;
             font-size: clamp(0.95rem, 2.4vw, 1.1rem);
             color: var(--faded);
         }
 
-        /* ---------- About ---------- */
-        .about {
+        /* ---------- Project sections ---------- */
+        .project-section {
             padding: 0 clamp(1.2rem, 5vw, 3.5rem) clamp(2rem, 5vw, 3rem);
         }
 
@@ -222,7 +134,7 @@
             font-weight: 700;
             letter-spacing: 0.35em;
             text-transform: uppercase;
-            white-space: nowrap;
+            text-align: center;
         }
 
         .section-title::before,
@@ -251,9 +163,7 @@
 
         .columns p {
             margin: 0 0 1.05em;
-            text-align: justify;
-            hyphens: auto;
-            -webkit-hyphens: auto;
+            break-inside: avoid;
         }
 
         .columns p:first-of-type::first-letter {
@@ -266,56 +176,36 @@
             padding-top: 0.05em;
         }
 
-        /* ---------- In Brief box ---------- */
-        .brief {
-            margin-top: 2.2rem;
-            padding: 1.3rem 1.5rem 1.5rem;
-            border: 1px solid var(--ink);
-            outline: 3px double var(--rule);
-            outline-offset: 3px;
-            background: rgba(255, 255, 255, 0.22);
-        }
-
-        .brief h3 {
-            margin: 0 0 1rem;
-            text-align: center;
-            font-family: "Playfair Display", Georgia, serif;
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 0.35em;
-            text-transform: uppercase;
-        }
-
-        .brief h3::after {
-            content: "";
-            display: block;
-            width: 60%;
-            margin: 0.6rem auto 0;
-            border-bottom: 1px solid var(--ink);
-        }
-
-        .brief dl {
-            margin: 0;
+        .setup {
             display: grid;
-            grid-template-columns: 1fr auto;
-            column-gap: 1.25rem;
-            row-gap: 0.45rem;
-        }
-
-        .brief dt {
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--faded);
-            align-self: center;
-        }
-
-        .brief dd {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1px;
             margin: 0;
-            text-align: right;
-            font-weight: 600;
-            font-size: 0.95rem;
+            border: 1px solid var(--rule);
+            background: var(--rule);
+        }
+
+        .setup > div {
+            padding: 1rem 1.2rem;
+            background: var(--paper);
+        }
+
+        .setup dt {
+            font-family: "Playfair Display", Georgia, serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .setup dd {
+            margin: 0.35rem 0 0;
+            color: var(--ink-soft);
+            font-size: 0.93rem;
+        }
+
+        .publishing-note {
+            margin: 1rem 0 0;
+            font-size: 0.9rem;
+            color: var(--faded);
         }
 
         /* ---------- Colophon ---------- */
@@ -340,45 +230,29 @@
                 padding: 0.7rem 0.8rem;
             }
 
-            .topnav a,
-            .topnav-dropdown .dropdown-toggle {
+            .topnav a {
                 padding: 0.5rem 0.85rem;
                 font-size: 0.72rem;
                 letter-spacing: 0.12em;
             }
 
-            .topnav-dropdown .dropdown-menu {
-                left: -40%;
+            .setup {
+                grid-template-columns: 1fr;
             }
         }
 
         @media (max-width: 480px) {
-            .masthead-top {
-                font-size: 0.6rem;
+            .section-title {
+                gap: 0.6rem;
                 letter-spacing: 0.16em;
             }
 
-            .masthead-sub {
-                letter-spacing: 0.24em;
-            }
-            .topnav a,
-            .topnav-dropdown .dropdown-toggle {
+            .topnav a {
                 flex: 1 1 auto;
                 text-align: center;
-                justify-content: center;
                 padding: 0.5rem 0.4rem;
                 font-size: 0.68rem;
                 letter-spacing: 0.08em;
-            }
-
-            .brief dl {
-                grid-template-columns: 1fr;
-                row-gap: 0.15rem;
-            }
-
-            .brief dd {
-                text-align: left;
-                margin-top: 0.05rem;
             }
 
             .colophon {
@@ -393,84 +267,55 @@
 <div class="page">
 
     <header class="masthead">
-        <div class="masthead-top">
-            <span>Vol. I &mdash; No. 1</span>
-            <span>Price: Negotiable</span>
-        </div>
-        <h1 class="masthead-title">Teemu Saha</h1>
-        <p class="masthead-sub">Cutting Edge in Software Engineering, AI and Business</p>
+        <p class="masthead-title">Teemu Saha</p>
     </header>
 
     <nav class="topnav" aria-label="Main navigation">
         <a href="https://github.com/Tepes99">GitHub</a>
         <a href="https://aaltodoc.aalto.fi/server/api/core/bitstreams/16fe675d-0aed-4d77-bbf1-a6d042209113/content">B.Sc. Thesis</a>
         <a href="https://www.linkedin.com/in/teemu-saha-18090b19b/">LinkedIn</a>
-
-        <div class="topnav-dropdown">
-            <button type="button" class="dropdown-toggle"
-                    aria-expanded="false" aria-haspopup="true" aria-controls="apps-menu">
-                Apps
-                <span class="dropdown-caret" aria-hidden="true">&#9662;</span>
-            </button>
-            <div class="dropdown-menu" id="apps-menu">
-                <a href="https://decision-systems.apps.teemusaha.com/">Decision Systems</a>
-            </div>
-        </div>
     </nav>
 
     <main>
-        <article class="lead">
-            <h2 class="headline">AI Agents, But at Home</h2>
-            <p class="deck">No human typed a single character of this page. A Qwen model sitting beside the
-                workstation, two Radeon GPUs, and a harness called pi &mdash; private, lock-in free, and a few cents of
-                electricity at a time.</p>
-        </article>
+        <header class="lead">
+            <h1 class="headline">Running inference at home</h1>
+            <p class="deck">I wanted to see what it takes to run a language model on my own hardware and use
+                it for everyday coding. This homepage started as a small project to try out the setup.</p>
+        </header>
 
-        <section class="about" id="about" aria-labelledby="about-title">
-            <h3 class="section-title" id="about-title">About This Page</h3>
+        <section class="project-section" id="about" aria-labelledby="about-title">
+            <h2 class="section-title" id="about-title">Why I built it</h2>
             <div class="columns">
-                <p>This website was coded agentically &mdash; and entirely at home. The markup, the styles,
-                    and this very article were produced by an autonomous software agent rather than a human
-                    editor. The agent lives on a self-hosted NixOS home server, an always-on machine beside the
-                    workstation that does the thinking and the publishing without being asked. Nothing about the work
-                    crosses a network: the model, the code, and the words all stay on the shelf.</p>
-                <p>The engine is a containerized instance of vLLM, running the Qwen3.8 27B model quantized to
-                    FP8, split across a pair of AMD Radeon AI PRO R9700 GPUs &mdash; two cards, one model, both
-                    carrying their share of the compute in tensor parallelism. The agent works inside pi, the
-                    agentic coding harness, which handles the reading, the editing, the running, and the
-                    committing. The product of that labour is a plain static site, a handful of files with
-                    nothing else to install.</p>
-                <p>Because it runs locally, privacy is not a feature &mdash; it is a fact of the wiring. What
-                    the agent reads, writes, or thinks about never leaves the server. There is no telemetry, no
-                    prompt log on a third party's machines, and no data collection buried in a terms-of-service
-                    clause you never read.</p>
-                <p>There is no lock-in, either: open weights, open software, no API keys, no subscriptions, and
-                    no price revision to answer to. The metal was paid for up front; after that the marginal
-                    cost of a printed page is a few cents of electricity, flat and final. Publishing is just as
-                    automatic &mdash; a GitHub Actions workflow syncs the static site to an AWS S3 bucket on
-                    every push to the main branch, so this edition was set and printed the moment it was
-                    merged.</p>
+                <p>I was curious about the parts of inference that a hosted API usually handles for you.
+                    How much GPU memory does a model need? What can I fit across two cards? And once it’s
+                    running, how do I connect it to the tools I already use?</p>
+                <p>Building the setup gave me a way to work through those questions on the server beside my
+                    desk. I get to choose the model and where my prompts are processed. I also get to look
+                    after the drivers, updates, and power bill. That’s part of the project for me.</p>
             </div>
+        </section>
 
-            <aside class="brief" aria-label="Specifications in brief">
-                <h3>In Brief</h3>
-                <dl>
-                    <dt>Written by</dt>
-                    <dd>Autonomous agent &mdash; pi agentic harness</dd>
-                    <dt>Model</dt>
-                    <dd>Qwen3.8 27B, quantized to FP8</dd>
-                    <dt>Inference</dt>
-                    <dd>Containerized vLLM</dd>
-                    <dt>Acceleration</dt>
-                    <dd>Dual AMD Radeon AI PRO R9700 (tensor parallel)</dd>
-                    <dt>Host</dt>
-                    <dd>Self-hosted NixOS home server</dd>
-                    <dt>Hosting</dt>
-                    <dd>AWS S3 static site</dd>
-                    <dt>Deployment</dt>
-                    <dd>GitHub Actions, on every push to main</dd>
-                </dl>
-            </aside>
+        <section class="project-section" aria-labelledby="setup-title">
+            <h2 class="section-title" id="setup-title">How it fits together</h2>
+            <dl class="setup">
+                <div>
+                    <dt>The hardware</dt>
+                    <dd>A NixOS home server with two AMD Radeon AI PRO R9700 GPUs. The cards share the work
+                        of running one model through tensor parallelism.</dd>
+                </div>
+                <div>
+                    <dt>The model server</dt>
+                    <dd>vLLM runs in a container and serves a 27B Qwen model. The weights are quantized to
+                        FP8 to reduce how much GPU memory they use.</dd>
+                </div>
+                <div>
+                    <dt>The coding tool</dt>
+                    <dd>pi sends requests to vLLM and works with the files in the project. I used it to put
+                        together the first version of this homepage.</dd>
+                </div>
+            </dl>
+            <p class="publishing-note">Inference runs on the home server. GitHub Actions publishes the static
+                homepage to S3 when I push to main.</p>
         </section>
     </main>
 
@@ -480,38 +325,6 @@
 
 </div>
 
-<script>
-    (function () {
-        var dropdowns = document.querySelectorAll('.topnav-dropdown');
-
-        dropdowns.forEach(function (dd) {
-            var toggle = dd.querySelector('.dropdown-toggle');
-
-            toggle.addEventListener('click', function (e) {
-                e.stopPropagation();
-                var open = dd.classList.toggle('open');
-                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-            });
-
-            dd.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && dd.classList.contains('open')) {
-                    dd.classList.remove('open');
-                    toggle.setAttribute('aria-expanded', 'false');
-                    toggle.focus();
-                }
-            });
-        });
-
-        document.addEventListener('click', function (e) {
-            dropdowns.forEach(function (dd) {
-                if (!dd.contains(e.target)) {
-                    dd.classList.remove('open');
-                    dd.querySelector('.dropdown-toggle').setAttribute('aria-expanded', 'false');
-                }
-            });
-        });
-    })();
-</script>
 </body>
 
 </html>
